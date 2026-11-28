@@ -9,6 +9,7 @@ class UFortItemDefinition : public UPrimaryDataAsset
     STATIC_CLASS(UFortItemDefinition);
 
     CLASS_PROP(uint8, ItemType);
+    CLASS_PROP(int32, MaxStackSize);
 
 public:
     UFortItem* CreateTemporaryItemInstanceBP(int32 Count, int32 Level = 1)

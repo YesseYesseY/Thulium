@@ -371,6 +371,12 @@
             return *(ArrayElementType*)(__int64(Data) + (ElemSize * Index));
         }
 
+        template <typename T>
+        inline ArrayElementType& Get(int32 Index)
+        {
+            return *(ArrayElementType*)(__int64(Data) + (T::Size() * Index));
+        }
+
 	public:
 		inline int32 Num() const { return NumElements; }
 		inline int32 Max() const { return MaxElements; }

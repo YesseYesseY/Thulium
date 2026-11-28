@@ -24,7 +24,7 @@ bool AFortPickup::GivePickupToPlayerHook(AFortPickup* This, int64 a2)
     if (!Controller)
         return false;
 
-    Controller->WorldInventory->AddItem(This->PrimaryPickupItemEntry.ItemDefinition, This->PrimaryPickupItemEntry.Count);
+    Controller->WorldInventory->AddItem(This->PrimaryPickupItemEntry);
 
     This->K2_DestroyActor();
     return true;

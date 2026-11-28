@@ -52,6 +52,11 @@ public:
         OnRep_PrimaryPickupItemEntry();
     }
 
+    void SetItemEntry(FFortItemEntry& ItemEntry)
+    {
+        memcpy(&PrimaryPickupItemEntry, &ItemEntry, FFortItemEntry::Size());
+    }
+
     void Tossed()
     {
         if (bTossed_Exists())

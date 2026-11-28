@@ -85,14 +85,15 @@ void AFortPlayerController::ServerAttemptInventoryDropHook(AFortPlayerController
     if (!ItemEntry)
         return;
 
-    UFortItemDefinition* ItemDef = ItemEntry->ItemDefinition;
+    auto Pickup = AFortPickup::Spawn(This->Pawn->K2_GetActorLocation());
+    Pickup->SetItemEntry(*ItemEntry);
 
-    if (This->WorldInventory->RemoveItem(ItemGuid, Count))
+    if (!This->WorldInventory->RemoveItem(ItemGuid, Count))
     {
-        auto Pickup = AFortPickup::Spawn(This->Pawn->K2_GetActorLocation());
-        Pickup->SetItemDef(ItemDef, Count);
-
-        // TODO Inventory drops works like container drops. This will be scuffed until I implement that.
-        Pickup->TossVelocity({ 0, 500.0f, 500.0f });
+        Pickup->K2_DestroyActor();
+        return;
     }
+
+    // TODO Inventory drops works like container drops. This will be scuffed until I implement that.
+    Pickup->TossVelocity({ 0, 500.0f, 500.0f });
 }

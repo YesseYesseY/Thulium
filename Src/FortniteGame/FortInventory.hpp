@@ -64,6 +64,7 @@ public:
         return Inventory.ReplicatedEntries.Num();
     }
 
-    void AddItem(UFortItemDefinition* ItemDef, int32 Count, bool ShouldUpdate = true);
+    void AddItem(UFortItemDefinition* ItemDef, int32 Count = -1, bool ShouldUpdate = true);
+    void AddItem(FFortItemEntry& ItemEntry, bool ShouldUpdate = true);
     bool RemoveItem(const FGuid& ItemGuid, int32 Count);
 };
