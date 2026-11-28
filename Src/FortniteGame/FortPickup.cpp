@@ -8,3 +8,23 @@ AFortPickup* AFortPickup::Spawn(FVector Pos)
     Ret->OnRep_PickupLocationData();
     return Ret;
 }
+
+
+bool AFortPickup::GivePickupToPlayerHook(AFortPickup* This, int64 a2)
+{
+    if (!This)
+        return false;
+
+    auto Pawn = This->PickupLocationData.PickupTarget;
+    if (!Pawn)
+        return false;
+
+    auto Controller = Pawn->GetController<AFortPlayerController>();
+    if (!Controller)
+        return false;
+
+    Controller->WorldInventory->AddItem(This->PrimaryPickupItemEntry.ItemDefinition, This->PrimaryPickupItemEntry.Count);
+
+    This->K2_DestroyActor();
+    return true;
+}

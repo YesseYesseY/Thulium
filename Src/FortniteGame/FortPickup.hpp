@@ -18,6 +18,19 @@ class AFortPickup : public AActor
     CLASS_PROP_SAFE(bool, bTossed);
     CLASS_PROP_SAFE(uint32, PickupSourceTypeFlags);
 
+private:
+    static inline void (*_SetPickupTarget)(AFortPickup*, AFortPawn*, float, const FVector&);
+
+public:
+    void SetPickupTarget(AFortPawn* PickupTarget, float FlyTime, const FVector& StartDirection)
+    {
+        _SetPickupTarget(this, PickupTarget, FlyTime, StartDirection);
+    }
+
+public:
+    static bool GivePickupToPlayerHook(AFortPickup* This, int64 a2);
+
+public:
     void OnRep_PrimaryPickupItemEntry()
     {
         UFUNC("OnRep_PrimaryPickupItemEntry");
@@ -124,4 +137,51 @@ public:
 
 public:
     static AFortPickup* Spawn(FVector Pos);
+
+    static void Init()
+    {
+        // AFortPickup::SetPickupTarget and AFortPickup::GivePickupToPlayer
+        {
+            auto Func = UObject::FindFunction(L"/Script/FortniteGame.FortMissionLibrary:SpawnMissionItemPickup");
+            if (!Func)
+            {
+                MsgBox("Failed to find UFortMissionLibrary::SpawnMissionItemPickup");
+                return;
+            }
+
+            auto Scanner = Memcury::Scanner(Func->Func)
+                .ScanForOpCode(0xE8, 10)
+                .RelativeOffset(1)
+                .ScanForOpCode(0x39, 1)
+                .ScanForOpCode(0xE8)
+                .RelativeOffset(1);
+
+            if (!Scanner.IsValid())
+            {
+                MsgBox("Failed to find AFortPickup::SetPickupTarget");
+                return;
+            }
+
+            _SetPickupTarget = decltype(_SetPickupTarget)(Scanner.Get());
+
+            auto Addr = Scanner.ScanForOpCode(0xE9, 2)
+                .ScanForOpCode(0xE8)
+                .RelativeOffset(1)
+                .ScanForOpCode(0xBA, 2)
+                .ScanForOpCode(0x33)
+                .ScanForOpCode(0x8D)
+                .RelativeOffset(3)
+                .ScanForOpCode(0xFF, 1)
+                .AbsoluteOffset(3)
+                .GetAs<int32*>();
+
+            if (!Addr)
+            {
+                MsgBox("Failed to find AFortPickup::GivePickupToPlayer");
+                return;
+            }
+
+            StaticClass()->HookAllVTables(*Addr / 8, GivePickupToPlayerHook);
+        }
+    }
 };

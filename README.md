@@ -9,7 +9,7 @@ Fortnite GameServer
    - [x] Giving Items
    - [x] Removing Items
    - [x] Equipping Items
-   - [ ] Picking Up Items
+   - [x] Picking Up Items
    - [x] Dropping Items (Scuffed)
  - Building
    - [x] Placing Builds

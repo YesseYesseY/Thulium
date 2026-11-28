@@ -82,7 +82,9 @@ void Init()
 
     AFortGameModeAthena::Init();
     AFortPlayerControllerAthena::Init();
+    AFortPlayerPawnAthena::Init();
     AFortPlayerState::Init();
+    AFortPickup::Init();
     UFortInventoryOwnerInterface::Init();
 
     AOnlineBeacon::Init();
