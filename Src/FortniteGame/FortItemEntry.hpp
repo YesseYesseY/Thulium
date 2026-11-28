@@ -9,4 +9,5 @@ struct FFortItemEntry : public FFastArraySerializerItem
     STRUCT_PROP(UFortItemDefinition*, ItemDefinition);
     STRUCT_PROP(FGuid, ItemGuid);
     STRUCT_PROP(int32, Count);
+    STRUCT_PROP(int32, LoadedAmmo);
 };

@@ -4,15 +4,29 @@
 class FName
 {
 private:
-    int64 pad;
+    union
+    {
+        struct
+        {
+            int32 ComparisonIndex;
+            uint32 Number;
+        };
+
+        uint64 CompositeComparisonValue;
+    };
 
 public:
-    FName() : pad(0) {}
+    inline FName() 
+        : ComparisonIndex(0)
+        , Number(0)
+    {
+    }
+
     FName(const wchar_t* Str);
 
     FString ToFString() const;
     std::string ToString() const;
     std::wstring ToWString() const;
 
-    inline bool operator==(const FName& A) const { return pad == A.pad; }
+    inline bool operator==(const FName& A) const { return CompositeComparisonValue == A.CompositeComparisonValue; }
 };

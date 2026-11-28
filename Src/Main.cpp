@@ -80,6 +80,7 @@ void Init()
     UNetDriver::Init();
     UReplicationDriver::Init();
     APlayerController::Init();
+    UDataTable::Init();
 
     AFortGameModeAthena::Init();
     AFortPlayerController::Init();

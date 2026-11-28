@@ -1,5 +1,6 @@
 #include "FortInventory.hpp"
 #include "FortPlayerController.hpp"
+#include "FortBaseWeaponStats.hpp"
 
 void AFortInventory::AddItem(UFortItemDefinition* ItemDef, int32 Count, bool ShouldUpdate)
 {
@@ -9,6 +10,14 @@ void AFortInventory::AddItem(UFortItemDefinition* ItemDef, int32 Count, bool Sho
     auto Item = (UFortWorldItem*)ItemDef->CreateTemporaryItemInstanceBP(Count);
     if (!Item)
         return;
+
+    if (auto WeaponDef = ItemDef->Cast<UFortWeaponItemDefinition>())
+    {
+        if (auto Stats = WeaponDef->WeaponStatHandle.GetRow<FFortBaseWeaponStats>())
+        {
+            Item->ItemEntry.LoadedAmmo = Stats->ClipSize;
+        }
+    }
 
     Inventory.ItemInstances.Add(Item);
     Inventory.ReplicatedEntries.Add<FFortItemEntry>(Item->ItemEntry);
