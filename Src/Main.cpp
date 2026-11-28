@@ -13,6 +13,7 @@
 #include "FortniteGame/FortPlayerState.hpp"
 #include "FortniteGame/FortPlayerControllerAthena.hpp"
 #include "FortniteGame/FortInventoryOwnerInterface.hpp"
+#include "FortniteGame/BuildingStructuralSupportSystem.hpp"
 
 #include "OnlineSubsystemUtils/OnlineBeaconHost.hpp"
 
@@ -81,6 +82,7 @@ void Init()
     APlayerController::Init();
 
     AFortGameModeAthena::Init();
+    AFortPlayerController::Init();
     AFortPlayerControllerAthena::Init();
     AFortPlayerPawnAthena::Init();
     AFortPlayerState::Init();

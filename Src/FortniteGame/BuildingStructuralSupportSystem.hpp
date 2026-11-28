@@ -1,6 +1,8 @@
 #pragma once
 #include "../CoreUObject.hpp"
+#include "../Engine/World.hpp"
 #include "FortStructuralGridQueryResults.hpp"
+#include "BuildingActor.hpp"
 
 class UBuildingStructuralSupportSystem : public UObject
 {

@@ -1,6 +1,7 @@
 #pragma once
 #include "../Engine/Actor.hpp"
-#include "FortPlayerController.hpp"
+
+class AFortPlayerController;
 
 class ABuildingActor : public AActor
 {

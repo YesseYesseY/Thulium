@@ -1,5 +1,6 @@
-#include "FortPickupAthena.hpp"
 #include "../Engine/World.hpp"
+#include "FortPickupAthena.hpp"
+#include "FortPlayerController.hpp"
 
 AFortPickup* AFortPickup::Spawn(FVector Pos)
 {

@@ -70,6 +70,7 @@
     <ClCompile Include="FortniteGame\BuildingContainer.cpp" />
     <ClCompile Include="FortniteGame\FortInventory.cpp" />
     <ClCompile Include="FortniteGame\FortPickup.cpp" />
+    <ClCompile Include="FortniteGame\FortPlayerController.cpp" />
     <ClCompile Include="Main.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
