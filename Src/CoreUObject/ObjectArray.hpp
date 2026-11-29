@@ -101,4 +101,19 @@ public:
         }
         Out.close();
     }
+
+    // Creating a new one at a very massive number from 1000 is wayyy easier than getting it from scanners. The offset varies from season to season.
+    static inline int32 MasterSerialNumber = 1000000000;
+
+    int32 AllocateSerialNumber(int32 Index)
+    {
+        auto Item = GetItem(Index);
+        if (!Item)
+            return -1;
+
+        if (!Item->SerialNumber)
+            Item->SerialNumber = MasterSerialNumber++;
+
+        return Item->SerialNumber;
+    }
 };

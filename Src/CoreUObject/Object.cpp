@@ -43,6 +43,22 @@ void UObject::Init()
 
         Objects = (FUObjectArray*)(Addr);
     }
+
+    // StaticLoadObject
+    {
+        auto Addr = Memcury::Scanner::FindStringRef(L"Wasn't able to parse the data with semicolon separated values. Expecting 3 or 5 arguments.")
+            .ScanForOpCode(0xE8, 1)
+            .RelativeOffset(1)
+            .Get();
+
+        if (!Addr)
+        {
+            MsgBox("Failed to find StaticLoadObject");
+            return;
+        }
+
+        _StaticLoadObject = decltype(_StaticLoadObject)(Addr);
+    }
 }
 
 void UObject::PostInit()

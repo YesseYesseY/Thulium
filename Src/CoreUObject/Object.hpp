@@ -51,6 +51,7 @@ private:
     static inline void* (*_StaticFindObject)(void*, void*, const wchar_t*, bool) = nullptr;
     static inline void (*_ProcessEvent)(UObject*, UFunction*, void*) = nullptr;
     static inline void** (*_GetInterfaceAddress)(UObject*, UClass*) = nullptr;
+    static inline UObject* (*_StaticLoadObject)(UClass*, UObject*, const wchar_t*, const wchar_t*, uint32, void*, bool, void*);
 
 public:
     static inline class FUObjectArray* Objects = nullptr;
@@ -108,6 +109,18 @@ public:
         return (UEnum*)_StaticFindObject(UEnumClass, nullptr, Name, false);
     }
 
+    template <typename T = UObject>
+    static T* LoadObject(const wchar_t* Name, UClass* ObjectClass = T::StaticClass())
+    {
+        return (T*)_StaticLoadObject(ObjectClass, nullptr, Name, nullptr, 0, nullptr, true, nullptr);
+    }
+
+    static UClass* LoadClass(const wchar_t* Name)
+    {
+        static UClass* ClassClass = FindClass(L"/Script/CoreUObject.Class");
+        return (UClass*)_StaticLoadObject(ClassClass, nullptr, Name, nullptr, 0, nullptr, true, nullptr);
+    }
+
     std::string GetName() const;
     std::wstring GetNameW() const;
     std::string GetPathName() const;
@@ -149,4 +162,6 @@ public:
     {
         return (Flags & OtherFlags) != EObjectFlags::NoFlags;
     }
+
+    STATIC_CLASS(UObject);
 };

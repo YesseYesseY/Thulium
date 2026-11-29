@@ -29,4 +29,19 @@ public:
     std::wstring ToWString() const;
 
     inline bool operator==(const FName& A) const { return CompositeComparisonValue == A.CompositeComparisonValue; }
+
+    inline bool IsNone() const
+    {
+        return CompositeComparisonValue == 0;
+    }
+};
+
+// C++ is so stupid
+template<>
+struct std::hash<FName>
+{
+    std::size_t operator()(const FName& name) const noexcept
+    {
+        return std::hash<uint64_t>{}(*(uint64_t*)this);
+    }
 };

@@ -1,4 +1,5 @@
 #pragma once
+#include "../Loot.hpp"
 #include "FortGamePvPBase.hpp"
 #include "FortGameStateAthena.hpp"
 #include "FortPlayerController.hpp"
@@ -24,11 +25,27 @@ class AFortGameModeAthena : public AFortGamePvPBase
         {
             Inited = true;
 
-            auto Playlist = UObject::FindObject<UFortPlaylistAthena>(L"/Game/Athena/Playlists/Playlist_DefaultSolo.Playlist_DefaultSolo");
+            auto Playlist = UObject::FindObject<UFortPlaylistAthena>(
+                    L"/Game/Athena/Playlists/Playlist_DefaultSolo.Playlist_DefaultSolo"
+                    // L"/Game/Athena/Playlists/Playlist_DefaultDuo.Playlist_DefaultDuo"
+                    // L"/Game/Athena/Playlists/Playlist_DefaultSquad.Playlist_DefaultSquad"
+                    );
+
             auto GameState = This->GetGameState<AFortGameStateAthena>();
 
             GameState->CurrentPlaylistData = Playlist;
             GameState->OnRep_CurrentPlaylistData();
+
+            UDataTable* LP = Playlist->LootPackages.Get();
+            if (!LP)
+                LP = UObject::LoadObject<UDataTable>(L"/Game/Items/Datatables/AthenaLootPackages_Client.AthenaLootPackages_Client");
+
+            UDataTable* LTD = Playlist->LootTierData.Get();
+            if (!LTD)
+                LTD = UObject::LoadObject<UDataTable>(L"/Game/Items/Datatables/AthenaLootTierData_Client.AthenaLootTierData_Client");
+
+            Loot::AddData(LP);
+            Loot::AddData(LTD);
 
             // This for some reason stops the server from freezing after calling OnRep_CurrentPlaylistData on older builds
             Sleep(2000);

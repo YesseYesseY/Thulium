@@ -10,3 +10,4 @@
 #include "CoreUObject/Property.hpp"
 #include "CoreUObject/BoolProperty.hpp"
 #include "CoreUObject/Function.hpp"
+#include "CoreUObject/SoftObjectPtr.hpp"
