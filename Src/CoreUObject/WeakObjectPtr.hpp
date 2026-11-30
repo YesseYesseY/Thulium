@@ -21,6 +21,12 @@ struct FWeakObjectPtr
 
     inline void Set(UObject* Object)
     {
+        if (!Object)
+        {
+            Reset();
+            return;
+        }
+
         ObjectIndex = Object->Index;
         ObjectSerialNumber = UObject::Objects->AllocateSerialNumber(Object->Index);
     }

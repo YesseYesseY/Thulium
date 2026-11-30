@@ -6,6 +6,7 @@
 #include "CoreUObject/Object.hpp"
 #include "CoreUObject/ObjectArray.hpp"
 #include "CoreUObject/Class.hpp"
+#include "CoreUObject/ScriptStruct.hpp"
 #include "CoreUObject/Enum.hpp"
 #include "CoreUObject/Property.hpp"
 #include "CoreUObject/BoolProperty.hpp"

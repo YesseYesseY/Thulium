@@ -4,6 +4,8 @@
 #include "FortKismetLibrary.hpp"
 #include "BP_GeodeScripting_C.hpp"
 #include "FortPickupAthena.hpp"
+#include "Tiered_Athena_FloorLoot_Warmup_C.hpp"
+#include "Tiered_Athena_FloorLoot_01_C.hpp"
 
 class AFortPlayerControllerAthena : public AFortPlayerControllerPvP
 {
@@ -24,6 +26,22 @@ public:
             Inventory->AddItem(Pickaxe, 1);
             for (auto& thing : StartingItems)
                 Inventory->AddItem(thing.Item, thing.Count);
+        }
+
+        static bool SpawnedFloorLoot = false;
+        if (!SpawnedFloorLoot)
+        {
+            SpawnedFloorLoot = true;
+
+            auto WarmupLoot = UGameplayStatics::GetAllActorsOfClass<ATiered_Athena_FloorLoot_Warmup_C>();
+            for (auto Container : WarmupLoot)
+                Container->SpawnLoot();
+            WarmupLoot.Free();
+
+            auto FloorLoot = UGameplayStatics::GetAllActorsOfClass<ATiered_Athena_FloorLoot_01_C>();
+            for (auto Container : FloorLoot)
+                Container->SpawnLoot();
+            FloorLoot.Free();
         }
     }
 

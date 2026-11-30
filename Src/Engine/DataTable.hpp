@@ -5,6 +5,8 @@ class UDataTable : public UObject
 {
     STATIC_CLASS(UDataTable);
 
+    CLASS_PROP(UScriptStruct*, RowStruct);
+
     OFFSET_PROP(TMap<FName COMMA uint8*>, RowMap);
 
     template <typename T>

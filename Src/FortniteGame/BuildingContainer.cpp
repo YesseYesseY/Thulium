@@ -1,23 +1,29 @@
+#include "../Engine/KismetMathLibrary.hpp"
+#include "../Loot.hpp"
 #include "BuildingContainer.hpp"
 #include "FortPickup.hpp"
 #include "FortKismetLibrary.hpp"
-#include "../Engine/KismetMathLibrary.hpp"
 
 void ABuildingContainer::SpawnLootHook(ABuildingContainer* This)
 {
-    static std::vector<std::pair<UFortItemDefinition*, int32>> things = {
-        { UFortKismetLibrary::K2_GetResourceItemDefinition(EFortResourceType::Wood), 30 },
-        { UObject::FindObject<UFortItemDefinition>(L"/Game/Athena/Items/Ammo/AthenaAmmoDataBulletsMedium.AthenaAmmoDataBulletsMedium"), 14 },
-        { UObject::FindObject<UFortItemDefinition>(L"/Game/Athena/Items/Weapons/WID_Assault_AutoHigh_Athena_SR_Ore_T03.WID_Assault_AutoHigh_Athena_SR_Ore_T03"), 1 },
-        { UObject::FindObject<UFortItemDefinition>(L"/Game/Athena/Items/Consumables/Shields/Athena_Shields.Athena_Shields"), 1 },
+    static std::unordered_map<FName, FName> TierGroupRedirects = {
+        { FName(L"Loot_Treasure"), FName(L"Loot_AthenaTreasure") },
+        { FName(L"Loot_Ammo"), FName(L"Loot_AthenaAmmoLarge") },
     };
+
+    FName TierGroup = This->SearchLootTierGroup;
+    if (TierGroupRedirects.contains(TierGroup))
+        TierGroup = TierGroupRedirects[TierGroup];
+
+    auto Loot = Loot::PickLoot(TierGroup);
 
     auto Pos = UKismetMathLibrary::TransformLocation(This->GetTransform(), This->LootSpawnLocation_Athena);
 
-    for (auto& thing : things)
+    for (auto& Pick : Loot)
     {
         auto Pickup = AFortPickup::Spawn(Pos);
-        Pickup->SetItemDef(thing.first, thing.second);
+        Pickup->SetItemDef(Pick.Item, Pick.Count);
+        Pickup->FillAmmo();
         Pickup->TossFromContainer(This);
     }
 }

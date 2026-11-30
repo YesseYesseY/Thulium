@@ -1,4 +1,5 @@
 #pragma once
+#include "../CoreUObject.hpp"
 
 class UKismetMathLibrary : public UObject
 {
@@ -12,6 +13,19 @@ class UKismetMathLibrary : public UObject
             int32 Max;
             int32 Ret;
         } Args { Max };
+        DefaultObj()->ProcessEvent(Func, &Args);
+        return Args.Ret;
+    }
+
+    static float RandomFloatInRange(float Min, float Max)
+    {
+        static auto Func = UObject::FindFunction(L"/Script/Engine.KismetMathLibrary:RandomFloatInRange");
+        struct
+        {
+            float Min;
+            float Max;
+            float Ret;
+        } Args { Min, Max };
         DefaultObj()->ProcessEvent(Func, &Args);
         return Args.Ret;
     }

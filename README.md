@@ -17,6 +17,12 @@ Fortnite GameServer
    - [x] Repair Builds
    - [x] Placing Traps
    - [x] Destroy Overlapping Props
+ - Looting
+   - [x] Containers
+   - [x] Floor Loot
+   - [ ] Vending Machines
+   - [ ] Llamas
+   - [ ] Air Drops
  - Events
    - Rocket (4.5)
  - UE Console

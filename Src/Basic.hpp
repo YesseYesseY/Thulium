@@ -1,4 +1,6 @@
 #pragma once
+#include <unordered_map>
+
 #include "UnrealContainers.hpp"
 #include "Macros.hpp"
 

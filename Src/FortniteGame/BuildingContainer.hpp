@@ -10,9 +10,16 @@ class ABuildingContainer : public ABuildingTimeOfDayLights
     CLASS_PROP(float, LootTossSpeed_Athena);
     CLASS_PROP(FRotator, LootTossDirection_Athena);
     CLASS_PROP(FVector, LootSpawnLocation_Athena);
+    CLASS_PROP(FName, SearchLootTierGroup);
 
 public:
     static void SpawnLootHook(ABuildingContainer* This);
+
+public:
+    void SpawnLoot()
+    {
+        SpawnLootHook(this);
+    }
 
 public:
     static void Init()

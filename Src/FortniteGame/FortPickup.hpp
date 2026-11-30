@@ -57,6 +57,11 @@ public:
         memcpy(&PrimaryPickupItemEntry, &ItemEntry, FFortItemEntry::Size());
     }
 
+    void FillAmmo()
+    {
+        PrimaryPickupItemEntry.FillAmmo();
+    }
+
     void Tossed()
     {
         if (bTossed_Exists())
