@@ -115,6 +115,27 @@ namespace Loot
         }
     }
 
+#define ADD_WL() \
+        int32 Count = WL.Count; \
+        auto ItemDef = WL.ItemDefinition; \
+        if (!ItemDef || !Count) continue; \
+        int32 MaxStackSize = ItemDef->MaxStackSize; \
+        for (auto& thing : Ret) \
+        { \
+            if (thing.Item == ItemDef && thing.Count < MaxStackSize) \
+            { \
+                int32 ToAdd = std::min(MaxStackSize - thing.Count, Count); \
+                thing.Count += ToAdd; \
+                Count -= ToAdd; \
+            } \
+        } \
+        while (Count > 0) \
+        { \
+            int32 NewCount = std::min(Count, MaxStackSize); \
+            Ret.push_back(FItemAndCount(ItemDef, NewCount)); \
+            Count -= NewCount; \
+        }
+
     static std::vector<FItemAndCount> PickLoot(FName TierGroup)
     {
         std::vector<FItemAndCount> Ret;
@@ -130,9 +151,11 @@ namespace Loot
 
         if (LT.PointsToWorldList)
         {
-            auto& WL = LP.RandomItem();
-            if (WL.ItemDefinition && WL.Count > 0)
-                Ret.push_back(FItemAndCount(WL.ItemDefinition, WL.Count));
+            for (int32 i = 0; i < LT.MinArray[0]; i++)
+            {
+                auto& WL = LP.RandomItem();
+                ADD_WL();
+            }
             return Ret;
         }
 
@@ -143,8 +166,7 @@ namespace Loot
             for (int32 j = 0; j < LT.MinArray[i]; j++)
             {
                 auto& WL = LPDs[LP.Items[i].LootPackageCall].RandomItem();
-                if (WL.ItemDefinition && WL.Count > 0)
-                    Ret.push_back(FItemAndCount(WL.ItemDefinition, WL.Count));
+                ADD_WL();
             }
         }
 
