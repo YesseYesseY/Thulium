@@ -11,6 +11,7 @@ struct FFortItemEntry : public FFastArraySerializerItem
     STRUCT_PROP(FGuid, ItemGuid);
     STRUCT_PROP(int32, Count);
     STRUCT_PROP(int32, LoadedAmmo);
+    STRUCT_PROP(bool, bIsDirty);
 
     void FillAmmo()
     {

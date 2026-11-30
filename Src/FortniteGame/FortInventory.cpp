@@ -44,6 +44,7 @@ void AFortInventory::AddItem(FFortItemEntry& ItemEntry, bool ShouldUpdate)
             int32 ToAdd = std::min(MaxStackSize - Entry.Count, ItemEntry.Count);
             ItemEntry.Count -= ToAdd;
             Entry.Count += ToAdd;
+            Entry.bIsDirty = true;
             Update(&Entry);
 
             if (ItemEntry.Count <= 0)
@@ -82,6 +83,7 @@ bool AFortInventory::RemoveItem(const FGuid& ItemGuid, int32 Count)
     else
     {
         ItemEntry->Count -= Count;
+        ItemEntry->bIsDirty = true;
         Update(ItemEntry);
     }
 
