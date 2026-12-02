@@ -162,6 +162,7 @@ class UConsole : public UObject
                 { L"cheat startevent", L"Starts the event on valid builds", CommandColor },
                 { L"cheat pickuptest", L"Pickup testing", CommandColor },
                 { L"cheat tilted", L"Teleport to Tilted Towers", CommandColor },
+                { L"cheat retail", L"Teleport to Retail Row", CommandColor },
                 { L"cheat server", L"Execute a command on the server", CommandColor },
                 { L"cheat server startaircraft", L"Start Aircraft", CommandColor },
 

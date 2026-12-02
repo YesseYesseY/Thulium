@@ -57,7 +57,6 @@ void Init()
     UBoolProperty::Init();
     UFunction::Init();
     UEnum::Init();
-    UObject::PostInit();
 
     // GameVersion/EngineVersion
     {

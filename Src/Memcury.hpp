@@ -942,6 +942,33 @@ namespace Memcury
             return *this;
         }
 
+        auto ScanForOpCodeReg(uint8_t opCode, uint8_t reg, int toSkip = 0, bool skipFirstOpCode = true) -> Scanner
+        {
+            if (!_address.IsValid())
+                return *this;
+
+            hde64s thing;
+            while (hde64_disasm(_address.GetAs<void*>(), &thing) > 0)
+            {
+                if (skipFirstOpCode)
+                {
+                    skipFirstOpCode = false;
+                    _address.AbsoluteOffset(thing.len);
+                    continue;
+                }
+
+                if (thing.flags & F_ERROR)
+                    break;
+
+                if (thing.opcode == opCode && thing.modrm_reg == reg && toSkip-- <= 0)
+                    break;
+
+                _address.AbsoluteOffset(thing.len);
+            }
+
+            return *this;
+        }
+
         auto ScanForEitherOpCode(std::vector<uint8_t> opCodes, int toSkip = 0, bool skipFirstOpCode = true) -> Scanner
         {
             if (!_address.IsValid())

@@ -4,8 +4,32 @@
 #include "FortniteGame/FortLootTierData.hpp"
 #include "FortniteGame/FortLootPackageData.hpp"
 #include "FortniteGame/ItemAndCount.hpp"
+#include "FortniteGame/BuildingItemCollectorActor.hpp"
+#include "FortniteGame/FortKismetLibrary.hpp"
 
 // Idk where else to put this, there isn't really a AFortLootThingy or whatever, closest thing is UFortKismetLibrary::PickLootDrops
+
+static int32 RandomWeightedIndex(const std::vector<float>& Vec)
+{
+    float TotalWeight = 0.0f;
+    for (float Weight : Vec)
+        TotalWeight += Weight;
+
+    float Randy = UKismetMathLibrary::RandomFloatInRange(0, TotalWeight);
+    float Total = 0.0f;
+
+    for (int32 i = 0; i < Vec.size(); i++)
+    {
+        float Weight = Vec[i];
+        Total += Weight;
+        if (Total >= Randy)
+        {
+            return i;
+        }
+    }
+
+    return 0;
+}
 
 template <typename T>
 struct WeightedArray
@@ -35,11 +59,37 @@ struct WeightedArray
 
         return Items[0];
     }
+
+    T& RandomItemTiered(int32 Tier)
+    {
+        float TotalTierWeight = 0.0f;
+        for (auto& Item : Items)
+            if (Item.Tier == Tier)
+                TotalTierWeight += Item.Weight;
+
+        float Randy = UKismetMathLibrary::RandomFloatInRange(0, TotalTierWeight);
+        float Total = 0.0f;
+
+        for (auto& Item : Items)
+        {
+            if (Item.Tier != Tier)
+                continue;
+
+            Total += Item.Weight;
+            if (Total >= Randy)
+            {
+                return Item;
+            }
+        }
+
+        return Items[0];
+    }
 };
 
 struct LTData
 {
     float Weight;
+    int32 Tier;
     std::string LootPackage;
     std::vector<int32> WeightArray;
     std::vector<int32> MinArray;
@@ -51,6 +101,7 @@ struct LTData
 
     LTData(FFortLootTierData* Data)
         : Weight(Data->Weight)
+        , Tier(Data->LootTier)
         , LootPackage(Data->LootPackage.ToString())
         , PointsToWorldList(LootPackage.starts_with("WorldList."))
     {
@@ -91,6 +142,7 @@ namespace Loot
 {
     extern inline std::unordered_map<FName, WeightedArray<LTData>> LTDs = {};
     extern inline std::unordered_map<std::string, WeightedArray<LPData>> LPDs = {};
+    extern inline std::vector<float> VendingRarityWeights = { 10.0f, 20.0f, 20.0f, 7.5f, 5.0f };
 
     static void AddData(UDataTable* DataTable)
     {
@@ -136,7 +188,7 @@ namespace Loot
             Count -= NewCount; \
         }
 
-    static std::vector<FItemAndCount> PickLoot(FName TierGroup)
+    static std::vector<FItemAndCount> PickLoot(FName TierGroup, int32 Tier = -1)
     {
         std::vector<FItemAndCount> Ret;
 
@@ -146,7 +198,7 @@ namespace Loot
             return Ret;
         }
 
-        auto& LT = LTDs[TierGroup].RandomItem();
+        auto& LT = Tier == -1 ? LTDs[TierGroup].RandomItem() : LTDs[TierGroup].RandomItemTiered(Tier);
         auto& LP = LPDs[LT.LootPackage];
 
         if (LT.PointsToWorldList)
@@ -171,5 +223,20 @@ namespace Loot
         }
 
         return Ret;
+    }
+
+    static void PickVendingLoot(ABuildingItemCollectorActor* Vending)
+    {
+        if (Vending->ItemCollections[0].OutputItem)
+            return;
+
+        int32 Tier = RandomWeightedIndex(VendingRarityWeights);
+        Vending->StartingGoalLevel = Tier;
+
+        for (int32 i = 0; i < 3; i++)
+        {
+            auto Loot = PickLoot(Vending->DefaultItemLootTierGroupName, Tier);
+            Vending->ItemCollections.Get<FColletorUnitInfo>(i).OutputItem = (UFortWorldItemDefinition*)Loot[0].Item;
+        }
     }
 }

@@ -6,6 +6,8 @@
 #include "FortPickupAthena.hpp"
 #include "Tiered_Athena_FloorLoot_Warmup_C.hpp"
 #include "Tiered_Athena_FloorLoot_01_C.hpp"
+#include "BuildingItemCollectorActor.hpp"
+#include "FortInteractInterface.hpp"
 
 class AFortPlayerControllerAthena : public AFortPlayerControllerPvP
 {
@@ -42,6 +44,14 @@ public:
             for (auto Container : FloorLoot)
                 Container->SpawnLoot();
             FloorLoot.Free();
+
+            auto Vendings = UGameplayStatics::GetAllActorsOfClass<ABuildingItemCollectorActor>();
+            for (auto Container : Vendings)
+            {
+                // MsgBox("0x{:X}", (uintptr_t)(*Container->GetInterfaceAddress(UFortInteractInterface::StaticClass())));
+                Loot::PickVendingLoot(Container);
+            }
+            Vendings.Free();
         }
     }
 
@@ -63,6 +73,10 @@ public:
         else if (Msg == L"tilted")
         {
             This->Pawn->K2_TeleportTo({ 27657.0f, -65548.0f, 2820.0f });
+        }
+        else if (Msg == L"retail")
+        {
+            This->Pawn->K2_TeleportTo({ 23098.0f, 45101.0f, 1277.0f });
         }
         else if (Msg == L"dumpobjects")
         {

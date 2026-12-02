@@ -51,7 +51,7 @@ private:
     static inline void* (*_StaticFindObject)(void*, void*, const wchar_t*, bool) = nullptr;
     static inline void (*_ProcessEvent)(UObject*, UFunction*, void*) = nullptr;
     static inline void** (*_GetInterfaceAddress)(UObject*, UClass*) = nullptr;
-    static inline UObject* (*_StaticLoadObject)(UClass*, UObject*, const wchar_t*, const wchar_t*, uint32, void*, bool, void*);
+    static inline UObject* (*_StaticLoadObject)(UClass*, UObject*, const wchar_t*, const wchar_t*, uint32, void*, bool, void*) = nullptr;
 
 public:
     static inline class FUObjectArray* Objects = nullptr;
@@ -77,7 +77,6 @@ public:
 
 public:
     static void Init();
-    static void PostInit();
 
     template <typename T = UObject>
     static T* FindObject(const wchar_t* Name)

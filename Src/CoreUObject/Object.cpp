@@ -59,31 +59,22 @@ void UObject::Init()
 
         _StaticLoadObject = decltype(_StaticLoadObject)(Addr);
     }
-}
 
-void UObject::PostInit()
-{
     // GetInterfaceAddress
     {
-        auto Addr1 = Memcury::Scanner::FindStringRef(L"AFortPawn::GetInventoryOwnerInterface").ScanFor({ 0x40, 0x53 }, false).GetAs<void*>();
-        if (!Addr1)
+        auto Addr = Memcury::Scanner::FindStringRef(L"GameplayCue Notify %s WhileActive already handled, skipping this one.")
+            .ScanForOpCode(0x85, 1)
+            .ScanForOpCode(0xE8, 1)
+            .RelativeOffset(1)
+            .Get();
+
+        if (!Addr)
         {
-            MsgBox("Failed to find AFortPawn::GetInventoryOwnerInterface");
+            MsgBox("Failed to find GetInterfaceAddress");
             return;
         }
 
-        auto AthenaVTable = AFortPlayerPawnAthena::StaticClass()->DefaultObject->VTable;
-        auto PawnVTable = AFortPawn::StaticClass()->DefaultObject->VTable;
-
-        int Idx = 0;
-        for (; Idx < 1000; Idx++)
-        {
-            if (PawnVTable[Idx] == Addr1)
-                break;
-        }
-
-        auto Addr2 = Memcury::Scanner(AthenaVTable[Idx]).ScanForOpCode(0xE9).RelativeOffset(1).Get();
-        _GetInterfaceAddress = decltype(_GetInterfaceAddress)(Addr2);
+        _GetInterfaceAddress = decltype(_GetInterfaceAddress)(Addr);
     }
 }
 
