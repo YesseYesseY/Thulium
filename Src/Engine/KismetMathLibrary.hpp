@@ -30,6 +30,18 @@ class UKismetMathLibrary : public UObject
         return Args.Ret;
     }
 
+    static bool RandomBoolWithWeight(float Weight)
+    {
+        UFUNC_STATIC("RandomBoolWithWeight");
+        struct
+        {
+            float Weight;
+            bool Ret;
+        } Args { Weight };
+        DefaultObj()->ProcessEvent(Func, &Args);
+        return Args.Ret;
+    }
+
     static FVector RandomUnitVectorInEllipticalConeInRadians(const FVector& ConeDir, float MaxYawInRadians, float MaxPitchInRadians)
     {
         static auto Func = UObject::FindFunction(L"/Script/Engine.KismetMathLibrary:RandomUnitVectorInEllipticalConeInRadians");

@@ -128,3 +128,10 @@ public: \
 
 #define UFUNC(Name) static auto Func = Class->GetFunc(Name)
 #define UFUNC_STATIC(Name) static auto Func = StaticClass()->GetFunc(Name)
+#define UFUNC_BASIC(Name) \
+public: \
+    void Name() \
+    { \
+        UFUNC(#Name); \
+        ProcessEvent(Func); \
+    }

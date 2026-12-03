@@ -91,13 +91,11 @@ struct LTData
     float Weight;
     int32 Tier;
     std::string LootPackage;
+    int32 NumDrops;
+    float ExtraDropChance;
     std::vector<int32> WeightArray;
     std::vector<int32> MinArray;
     bool PointsToWorldList;
-
-    LTData()
-    {
-    }
 
     LTData(FFortLootTierData* Data)
         : Weight(Data->Weight)
@@ -110,6 +108,13 @@ struct LTData
 
         for (int32 thing : Data->LootPackageCategoryMinArray)
             MinArray.push_back(thing);
+
+        float Num = Data->NumLootPackageDrops;
+        NumDrops = std::floor(Num);
+        ExtraDropChance = Num - NumDrops;
+        // Idk if ExtraDropChance is how it works. The thought it currently based on Loot_AthenaFloorLoot with LootPackage "WorldPKG.AthenaLoot.Ammo"
+        // having NumLootPackageDrops at 1.6 (on 4.1-CL-4053532), I checked around on old footage and found it's because FloorLoot that spawns ammo have a chance to
+        // spawn 2 sets of ammo. So based on only that this is all I can assume it is.
     }
 };
 
@@ -130,7 +135,7 @@ struct LPData
 };
 
 // LTD stuffs
-// NumLootPackageDrops = Same as LPCMinA combined TODO check examples where it's not an integer
+// NumLootPackageDrops = Name is pretty obvious, though it can be set to an extra decimal for a chance of an extra drop.
 // LootPackageCategoryWeightArray = Chance it processes that index in the package
 // LootPackageCategoryMinArray = How many times it processes it
 // LootPackageCategoryMaxArray = TODO check examples where it's not filled with -1
@@ -168,6 +173,7 @@ namespace Loot
     }
 
 #define ADD_WL() \
+        DropCount++; \
         int32 Count = WL.Count; \
         auto ItemDef = WL.ItemDefinition; \
         if (!ItemDef || !Count) continue; \
@@ -188,6 +194,9 @@ namespace Loot
             Count -= NewCount; \
         }
 
+#define DROP_COUNT_CHECK() \
+    if (DropCount == NumDrops) break;
+
     static std::vector<FItemAndCount> PickLoot(FName TierGroup, int32 Tier = -1)
     {
         std::vector<FItemAndCount> Ret;
@@ -201,40 +210,52 @@ namespace Loot
         auto& LT = Tier == -1 ? LTDs[TierGroup].RandomItem() : LTDs[TierGroup].RandomItemTiered(Tier);
         auto& LP = LPDs[LT.LootPackage];
 
-        if (LT.PointsToWorldList)
+        int32 NumDrops = LT.NumDrops + UKismetMathLibrary::RandomBoolWithWeight(LT.ExtraDropChance);
+        int32 DropCount = 0;
+        while (DropCount < NumDrops)
         {
-            for (int32 i = 0; i < LT.MinArray[0]; i++)
+            if (LT.PointsToWorldList)
             {
-                auto& WL = LP.RandomItem();
-                ADD_WL();
+                for (int32 i = 0; i < LT.MinArray[0]; i++)
+                {
+                    DROP_COUNT_CHECK();
+                    auto& WL = LP.RandomItem();
+                    ADD_WL();
+                }
+
+                continue;
             }
-            return Ret;
-        }
 
-        for (int32 i = 0; i < LT.WeightArray.size(); i++)
-        {
-            if (!LT.WeightArray[i]) continue;
-
-            for (int32 j = 0; j < LT.MinArray[i]; j++)
+            for (int32 i = 0; i < LT.WeightArray.size(); i++)
             {
-                auto& WL = LPDs[LP.Items[i].LootPackageCall].RandomItem();
-                ADD_WL();
+                DROP_COUNT_CHECK();
+                if (!LT.WeightArray[i]) continue;
+
+                for (int32 j = 0; j < LT.MinArray[i]; j++)
+                {
+                    DROP_COUNT_CHECK();
+                    auto& WL = LPDs[LP.Items[i].LootPackageCall].RandomItem();
+                    ADD_WL();
+                }
             }
         }
 
         return Ret;
     }
 
+#undef ADD_WL
+#undef DROP_COUNT_CHECK
+
     static void PickVendingLoot(ABuildingItemCollectorActor* Vending)
     {
-        if (Vending->ItemCollections[0].OutputItem)
-            return;
-
         int32 Tier = RandomWeightedIndex(VendingRarityWeights);
         Vending->StartingGoalLevel = Tier;
 
-        for (int32 i = 0; i < 3; i++)
+        for (int32 i = 0; i < Vending->ItemCollections.Num(); i++)
         {
+            if (Vending->ItemCollections.Get<FColletorUnitInfo>(i).OutputItem)
+                continue;
+
             auto Loot = PickLoot(Vending->DefaultItemLootTierGroupName, Tier);
             Vending->ItemCollections.Get<FColletorUnitInfo>(i).OutputItem = (UFortWorldItemDefinition*)Loot[0].Item;
         }

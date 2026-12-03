@@ -9,6 +9,7 @@ struct FFortLootTierData : public FTableRowBase
     STRUCT_PROP(float, Weight);
     STRUCT_PROP(int32, LootTier);
     STRUCT_PROP(FName, LootPackage);
+    STRUCT_PROP(float, NumLootPackageDrops);
     STRUCT_PROP(TArray<int32>, LootPackageCategoryWeightArray);
     STRUCT_PROP(TArray<int32>, LootPackageCategoryMinArray);
 };
