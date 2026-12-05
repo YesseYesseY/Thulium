@@ -25,11 +25,7 @@ class AFortGameModeAthena : public AFortGamePvPBase
         {
             Inited = true;
 
-            auto Playlist = UObject::FindObject<UFortPlaylistAthena>(
-                    L"/Game/Athena/Playlists/Playlist_DefaultSolo.Playlist_DefaultSolo"
-                    // L"/Game/Athena/Playlists/Playlist_DefaultDuo.Playlist_DefaultDuo"
-                    // L"/Game/Athena/Playlists/Playlist_DefaultSquad.Playlist_DefaultSquad"
-                    );
+            auto Playlist = UObject::FindObject<UFortPlaylistAthena>(PLAYLIST_PATH);
 
             auto GameState = This->GetGameState<AFortGameStateAthena>();
 

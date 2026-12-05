@@ -6,4 +6,11 @@ struct FFastArraySerializerItem
     int32 ReplicationID;
     int32 ReplicationKey;
     int32 MostRecentArrayReplicationKey;
+
+    void Reset()
+    {
+        ReplicationID = -1;
+        ReplicationKey = -1;
+        MostRecentArrayReplicationKey = -1;
+    }
 };

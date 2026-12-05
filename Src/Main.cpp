@@ -14,6 +14,7 @@
 #include "FortniteGame/FortPlayerControllerAthena.hpp"
 #include "FortniteGame/FortInventoryOwnerInterface.hpp"
 #include "FortniteGame/BuildingStructuralSupportSystem.hpp"
+#include "FortniteGame/FortAthenaSupplyDrop.hpp"
 
 #include "OnlineSubsystemUtils/OnlineBeaconHost.hpp"
 
@@ -75,6 +76,8 @@ void Init()
     UWorld::Init();
 
 #if SERVER
+    FFrame::Init();
+
     UEngine::Init();
     UNetDriver::Init();
     UReplicationDriver::Init();
@@ -95,6 +98,8 @@ void Init()
     UAbilitySystemComponent::Init();
 
     UBuildingStructuralSupportSystem::Init();
+    UFortKismetLibrary::Init();
+    AFortAthenaSupplyDrop::Init();
 
     ABuildingSMActor::Init();
     ABuildingContainer::Init();

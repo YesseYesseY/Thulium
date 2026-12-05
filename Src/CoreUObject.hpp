@@ -12,3 +12,4 @@
 #include "CoreUObject/BoolProperty.hpp"
 #include "CoreUObject/Function.hpp"
 #include "CoreUObject/SoftObjectPtr.hpp"
+#include "CoreUObject/Frame.hpp"

@@ -1,19 +1,20 @@
 #pragma once
 #include "World.hpp"
+#include "PlayerController.hpp"
 
 class UKismetSystemLibrary : public UObject
 {
     STATIC_CLASS(UKismetSystemLibrary);
 
-    static void ExecuteConsoleCommand(const wchar_t* Cmd)
+    static void ExecuteConsoleCommand(const wchar_t* Cmd, APlayerController* Player = nullptr)
     {
         static auto Func = UObject::FindFunction(L"/Script/Engine.KismetSystemLibrary:ExecuteConsoleCommand");
         struct
         {
             UObject* WorldContext;
             FString Command;
-            UObject* Player; // TODO
-        } Args { UWorld::GetWorld(), Cmd, nullptr };
+            APlayerController* Player;
+        } Args { UWorld::GetWorld(), Cmd, Player };
         DefaultObj()->ProcessEvent(Func, &Args);
     }
 

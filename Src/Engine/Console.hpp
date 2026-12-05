@@ -165,6 +165,8 @@ class UConsole : public UObject
                 { L"cheat retail", L"Teleport to Retail Row", CommandColor },
                 { L"cheat server", L"Execute a command on the server", CommandColor },
                 { L"cheat server startaircraft", L"Start Aircraft", CommandColor },
+                { L"cheat llama", L"Spawn Llama", CommandColor },
+                { L"cheat supplydrop", L"Spawn Supply Drop", CommandColor },
 
                 // client
                 { L"givemecheats", L"Spawns CheatManager", CommandColor },

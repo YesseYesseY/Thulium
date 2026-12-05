@@ -17,4 +17,11 @@ class UFortKismetLibrary : public UObject
         DefaultObj()->ProcessEvent(Func, &Args);
         return Args.Ret;
     }
+
+    static void PickLootDropsHook(UObject* Object, FFrame* Stack, bool* Ret);
+
+    static void Init()
+    {
+        StaticClass()->HookUFunc("PickLootDrops", PickLootDropsHook);
+    }
 };

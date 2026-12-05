@@ -59,6 +59,7 @@
     <ClCompile Include="..\minhook\src\trampoline.c" />
     <ClCompile Include="CoreUObject\Class.cpp" />
     <ClCompile Include="CoreUObject\Function.cpp" />
+    <ClCompile Include="CoreUObject\Guid.cpp" />
     <ClCompile Include="CoreUObject\Name.cpp" />
     <ClCompile Include="CoreUObject\Object.cpp" />
     <ClCompile Include="CoreUObject\Property.cpp" />
@@ -69,6 +70,7 @@
     <ClCompile Include="Engine\World.cpp" />
     <ClCompile Include="FortniteGame\BuildingContainer.cpp" />
     <ClCompile Include="FortniteGame\FortInventory.cpp" />
+    <ClCompile Include="FortniteGame\FortKismetLibrary.cpp" />
     <ClCompile Include="FortniteGame\FortPickup.cpp" />
     <ClCompile Include="FortniteGame\FortPlayerController.cpp" />
     <ClCompile Include="Main.cpp" />

@@ -42,6 +42,9 @@
     <ClCompile Include="CoreUObject\Function.cpp">
       <Filter>CoreUObject</Filter>
     </ClCompile>
+    <ClCompile Include="CoreUObject\Guid.cpp">
+      <Filter>CoreUObject</Filter>
+    </ClCompile>
     <ClCompile Include="CoreUObject\Name.cpp">
       <Filter>CoreUObject</Filter>
     </ClCompile>
@@ -70,6 +73,9 @@
       <Filter>FortniteGame</Filter>
     </ClCompile>
     <ClCompile Include="FortniteGame\FortInventory.cpp">
+      <Filter>FortniteGame</Filter>
+    </ClCompile>
+    <ClCompile Include="FortniteGame\FortKismetLibrary.cpp">
       <Filter>FortniteGame</Filter>
     </ClCompile>
     <ClCompile Include="FortniteGame\FortPickup.cpp">

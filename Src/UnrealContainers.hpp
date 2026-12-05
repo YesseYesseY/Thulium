@@ -308,6 +308,21 @@
             Add(Element, T::Size());
         }
 
+        inline ArrayElementType& AddDefault(int32 ElemSize = ElementSize)
+        {
+			if (GetSlack() <= 0)
+				Reserve(3, ElemSize);
+
+            memset((ArrayElementType*)(int64(Data) + (NumElements * ElemSize)), 0, ElemSize);
+            return *(ArrayElementType*)(int64(Data) + (NumElements++ * ElemSize));
+        }
+
+        template <typename T>
+        inline ArrayElementType& AddDefault()
+        {
+            return AddDefault(T::Size());
+        }
+
 		inline void CopyFrom(const TArray& Other, int32 ElemSize = ElementSize)
 		{
 			if (this == &Other || Other.NumElements == 0)

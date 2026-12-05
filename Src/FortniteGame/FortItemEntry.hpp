@@ -23,4 +23,13 @@ struct FFortItemEntry : public FFastArraySerializerItem
             }
         }
     }
+
+    void New(UFortItemDefinition* itemDefinition, int32 count)
+    {
+        Reset();
+        ItemGuid = FGuid();
+        ItemDefinition = itemDefinition;
+        Count = count;
+        FillAmmo();
+    }
 };

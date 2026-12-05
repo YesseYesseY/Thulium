@@ -54,3 +54,19 @@ void UClass::HookAllVTables(const std::string& Name, void* Hook)
     auto Idx = Func->GetVTableIndex();
     HookAllVTables(Idx, Hook);
 }
+
+void UClass::HookUFunc(UFunction* Func, void* Hook)
+{
+    if (!Func)
+        return;
+
+    Func->Func = Hook;
+}
+
+void UClass::HookUFunc(const std::string& Name, void* Hook)
+{
+    auto Func = GetFunc(Name);
+
+    if (Func)
+        HookUFunc(Func, Hook);
+}

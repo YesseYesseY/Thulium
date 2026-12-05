@@ -22,7 +22,7 @@ Fortnite GameServer
    - [x] Floor Loot
    - [ ] Vending Machines
    - [ ] Llamas
-   - [ ] Air Drops
+   - [x] Supply Drops
  - Events
    - Rocket (4.5)
  - UE Console

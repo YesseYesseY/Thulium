@@ -1,5 +1,6 @@
 #pragma once
 #include "Struct.hpp"
+#include "Function.hpp"
 
 class UClass : public UStruct
 {
@@ -17,6 +18,9 @@ class UClass : public UStruct
 
     void HookAllVTables(int32 Idx, void* Hook);
     void HookAllVTables(const std::string& Name, void* Hook);
+
+    void HookUFunc(UFunction* Func, void* Hook);
+    void HookUFunc(const std::string& Name, void* Hook);
 
     template <typename T>
     void HookVTable(const std::string& Name, void* Hook, T* Original)

@@ -78,6 +78,20 @@ public:
         {
             This->Pawn->K2_TeleportTo({ 23098.0f, 45101.0f, 1277.0f });
         }
+        else if (Msg == L"supplydrop")
+        {
+            UKismetSystemLibrary::ExecuteConsoleCommand(L"spawnsupplydrop", This);
+        }
+        else if (Msg == L"llama")
+        {
+            static auto LlamaClass = UObject::FindClassFast("AthenaSupplyDrop_Llama_C");
+            if (!LlamaClass)
+                return;
+
+            auto Pos = This->Pawn->K2_GetActorLocation();
+            Pos.X += 200.0f;
+            UWorld::GetWorld()->SpawnActor(LlamaClass, Pos);
+        }
         else if (Msg == L"dumpobjects")
         {
             UObject::Objects->Dump();
